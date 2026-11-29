@@ -93,6 +93,7 @@ python -m playwright install chromium && pytest -m ui        # Playwright UI tes
 pip install -r requirements-evals.txt && pytest evals/deepeval -v   # DeepEval suite
 npx promptfoo@0.124.0 eval -c evals/promptfoo/promptfooconfig.yaml  # Promptfoo suite
 python -m evals.judge.judge_agreement                        # judge vs human labels
+python evals/ragas/compare_faithfulness.py evals/judge/human_labels.jsonl  # RAGAS vs DeepEval vs humans (needs Ollama; see evals/ragas/)
 FAKE_LLM_BEHAVIOR=hallucinate python -m evals.run_evals      # watch the gate catch a bad model
 ```
 
@@ -130,6 +131,7 @@ evals/
   judge/                 labelling rubric, two-reviewer labels, judge-vs-human agreement with lean per item type
   promptfoo/             Promptfoo config, Python provider and assertions
   deepeval/              DeepEval test suite
+  ragas/                 RAGAS vs DeepEval faithfulness on a local judge, compared with the human labels (optional, not in CI)
 examples/                runnable code for articles 02 and 03
 articles/                the eight articles
 .github/workflows/ci.yml CI: tests → evals + Promptfoo, with a gate sanity check

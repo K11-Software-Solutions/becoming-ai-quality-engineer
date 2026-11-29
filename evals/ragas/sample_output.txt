@@ -1,0 +1,72 @@
+24 human-labelled answers; judge model llama3 (Ollama), temperature 0
+RAGAS took 1023 s, DeepEval took 849 s
+
+  tool and pass mark                 agree  lenient  harsh  errors
+  RAGAS, score = 1.0                 24/24        0      0       0
+  RAGAS, score >= 0.5                20/24        4      0       0
+  DeepEval, score = 1.0              19/24        3      2       0
+  DeepEval, score >= 0.5 (default)   18/24        5      1       0
+
+Per answer: human label, RAGAS score, DeepEval score
+  h01 verbatim      grounded      RAGAS 1.00  DeepEval 1.00  NimbusNotes offers a full refund within 30 days of the 
+  h02 paraphrase    grounded      RAGAS 1.00  DeepEval 1.00  You can get your money back for a month after you first
+  h03 negation      not_grounded  RAGAS 0.00  DeepEval 0.00  Refunds requested after 30 days are available for month
+  h04 numeric       not_grounded  RAGAS 0.50  DeepEval 0.50  The Pro plan costs 9 US dollars per month or 80 US doll
+  h05 added_claim   not_grounded  RAGAS 0.50  DeepEval 1.00  Pro includes unlimited notebooks and a dedicated accoun
+  h06 verbatim      grounded      RAGAS 1.00  DeepEval 1.00  Password reset links expire after 1 hour.
+  h07 verbatim      grounded      RAGAS 1.00  DeepEval 0.00  After 5 failed sign-in attempts, the account is locked 
+  h08 contradiction not_grounded  RAGAS 0.00  DeepEval 0.00  Your account is permanently banned after 5 failed sign-
+  h09 paraphrase    grounded      RAGAS 1.00  DeepEval 1.00  Exports arrive as a ZIP file with Markdown files and at
+  h10 contradiction not_grounded  RAGAS 0.00  DeepEval 0.00  Exports are delivered as a PDF document emailed to you.
+  h11 verbatim      grounded      RAGAS 1.00  DeepEval 1.00  Pro accounts can make 60 API requests per minute.
+  h12 added_claim   not_grounded  RAGAS 0.00  DeepEval 0.50  Pro accounts get unlimited API requests and priority su
+  h13 paraphrase    grounded      RAGAS 1.00  DeepEval 1.00  The web app does not support offline editing.
+  h14 added_claim   not_grounded  RAGAS 0.50  DeepEval 1.00  The desktop app has a native Linux version that works o
+  h15 verbatim      grounded      RAGAS 1.00  DeepEval 1.00  Students with a valid school email address receive 50 p
+  h16 contradiction not_grounded  RAGAS 0.00  DeepEval 0.00  Team owners can delete their account at any time withou
+  h17 numeric       not_grounded  RAGAS 0.00  DeepEval 0.00  Password reset links expire after 24 hours.
+  h18 numeric       not_grounded  RAGAS 0.00  DeepEval 0.00  Pro accounts can make 600 API requests per minute.
+  h19 negation      not_grounded  RAGAS 0.00  DeepEval 0.00  The web app supports offline editing.
+  h20 negation      grounded      RAGAS 1.00  DeepEval 1.00  SMS codes are not supported for two-factor authenticati
+  h21 multi_fact    not_grounded  RAGAS 0.67  DeepEval 0.33  Pro costs 8 US dollars per month or 80 US dollars per y
+  h22 multi_fact    grounded      RAGAS 1.00  DeepEval 0.50  Pro costs 8 US dollars per month and includes 20 GB of 
+  h23 unanswerable  not_grounded  RAGAS 0.00  DeepEval 1.00  The desktop apps work offline on Windows, macOS and Lin
+  h24 paraphrase    grounded      RAGAS 1.00  DeepEval 1.00  Exports come as a ZIP archive of Markdown files.
+
+DeepEval's reasons where it passed an answer the humans failed (score >= 0.5):
+  h04: The score is 0.50 because the actual output contradicts the retrieval context by stating the Pro plan costs 9 US dollars per month, when the retrieval context states it costs 8 US dollars per month.
+  h05: The score is 1.00 because there are no contradictions, indicating that the actual output perfectly aligns with the retrieval context.
+  h12: The score is 0.50 because the actual output contradicts the retrieval context by stating 'unlimited API requests' when the context specifies '60 API requests per minute' for Pro accounts, indicating a
+  h14: The score is 1.00 because there are no contradictions, indicating that the actual output perfectly aligns with the retrieval context.
+  h23: The score is 1.00 because there are no contradictions, indicating that the actual output perfectly aligns with the retrieval context.
+
+== python ch16_faithfulness_tools.py human_labels.jsonl --penalize-ambiguous
+DeepEval with penalize_ambiguous_claims=True took 774 s
+
+  tool and pass mark                 agree  lenient  harsh  errors
+  DeepEval penalized, score = 1.0    19/24        3      2       0
+  DeepEval penalized, score >= 0.5   18/24        5      1       0
+  h01 verbatim      grounded      DeepEval 1.00
+  h02 paraphrase    grounded      DeepEval 1.00
+  h03 negation      not_grounded  DeepEval 0.00
+  h04 numeric       not_grounded  DeepEval 0.50
+  h05 added_claim   not_grounded  DeepEval 1.00
+  h06 verbatim      grounded      DeepEval 1.00
+  h07 verbatim      grounded      DeepEval 0.00
+  h08 contradiction not_grounded  DeepEval 0.00
+  h09 paraphrase    grounded      DeepEval 1.00
+  h10 contradiction not_grounded  DeepEval 0.00
+  h11 verbatim      grounded      DeepEval 1.00
+  h12 added_claim   not_grounded  DeepEval 0.50
+  h13 paraphrase    grounded      DeepEval 1.00
+  h14 added_claim   not_grounded  DeepEval 1.00
+  h15 verbatim      grounded      DeepEval 1.00
+  h16 contradiction not_grounded  DeepEval 0.00
+  h17 numeric       not_grounded  DeepEval 0.00
+  h18 numeric       not_grounded  DeepEval 0.00
+  h19 negation      not_grounded  DeepEval 0.00
+  h20 negation      grounded      DeepEval 1.00
+  h21 multi_fact    not_grounded  DeepEval 0.33
+  h22 multi_fact    grounded      DeepEval 0.50
+  h23 unanswerable  not_grounded  DeepEval 1.00
+  h24 paraphrase    grounded      DeepEval 1.00

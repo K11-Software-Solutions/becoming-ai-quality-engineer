@@ -16,6 +16,7 @@ This is the first of eleven labs in a series for quality engineers moving into A
 | Lab | Question it answers |
 |---|---|
 | **Becoming an AI Quality Engineer** (this repo) | Is the RAG **application** good enough to ship? |
+| [RAG Engineering Lab](https://github.com/K11-Software-Solutions/rag-engineering-lab) (cross-listed) | Does **retrieval** find the right context, and is every answer **grounded** in it? |
 | [LLM Model Testing Lab](https://github.com/K11-Software-Solutions/llm-model-testing-lab) | Is the **model** good enough? |
 | [Agent Testing Lab](https://github.com/K11-Software-Solutions/agent-testing-lab) | Is the **agent** safe to let act? |
 | [AI Production Monitoring Lab](https://github.com/K11-Software-Solutions/ai-production-monitoring-lab) | Is it **still** good, for the users we actually have, right now? |
@@ -26,6 +27,8 @@ This is the first of eleven labs in a series for quality engineers moving into A
 | [AI Security Testing Lab](https://github.com/K11-Software-Solutions/ai-security-testing-lab) | Can an **attacker** make it misbehave, and how sure are we that they can't? |
 | [MCP Testing Lab](https://github.com/K11-Software-Solutions/mcp-testing-lab) | Can we trust the **tools our agents plug into**? |
 | [AI Assurance Case Lab](https://github.com/K11-Software-Solutions/ai-assurance-case-lab) (capstone) | Can we **sign it off**, on what evidence, and what risk are we accepting? |
+
+The **RAG Engineering Lab** is lab 2 of the companion [Becoming an AI Engineer](https://github.com/K11-Software-Solutions/becoming-an-ai-engineer) series. It's listed here because it goes deeper into RAG evaluation than this project: chunking, keyword, dense and hybrid retrieval, checked citations, and two-layer RAG evals with negative controls (its article 07, *Evaluating RAG in Two Layers*). Take it after this one.
 
 ## Who this is for
 
